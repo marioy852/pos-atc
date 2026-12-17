@@ -12,7 +12,11 @@ Requisitos: Node.js con npm, [Inno Setup 6](https://jrsoftware.org/isinfo.php) e
 powershell -ExecutionPolicy Bypass -File installer\build.ps1
 ```
 
-Prepara `installer\staging` (código, `npm ci --omit=dev`, `node.exe` verificado con el SHASUMS256 de Node y WinSW) y compila con `ISCC`. El resultado queda en `installer\dist\pos-integrador-setup-<versión>.exe`. Si Inno Setup está en otra ruta, usar `-Iscc "<ruta>\ISCC.exe"`.
+Prepara `installer\staging` (código, `npm ci --omit=dev`, `node.exe` verificado con el SHASUMS256 de Node y WinSW) y compila con `ISCC`. El resultado queda en `installer\dist\pos-integrador-setup-<versión>.exe`. Si Inno Setup está en otra ruta (por ejemplo, instalado solo para el usuario o en otra versión), indicar dónde está `ISCC.exe`:
+
+```
+powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Iscc "C:\Users\TuUsuario\AppData\Local\Programs\Inno Setup 6\ISCC.exe"
+```
 
 ## Instalar
 
