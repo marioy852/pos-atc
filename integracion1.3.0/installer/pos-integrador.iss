@@ -9,7 +9,7 @@
 AppId={{1A62AF61-A063-44D1-B4EA-2E19A538FEE2}
 AppName=POS Integrador
 AppVersion={#AppVersion}
-AppPublisher=Sintesis
+AppPublisher=SINTESIS S.A.
 DefaultDirName={autopf}\POS Integrador
 DisableDirPage=yes
 DisableProgramGroupPage=yes
@@ -280,14 +280,14 @@ begin
   if not Exec(ExpandConstant('{sys}\netsh.exe'),
       'advfirewall firewall add rule name="' + FirewallRule + '" dir=in action=allow protocol=TCP localport=' + PosPort + ' remoteip=' + PosIp,
       '', SW_HIDE, ewWaitUntilTerminated, ResultCode) or (ResultCode <> 0) then
-    MsgBox('No se pudo crear la regla de firewall. Créela a mano: puerto TCP ' + PosPort + ' desde ' + PosIp + '.', mbError, MB_OK);
+    SuppressibleMsgBox('No se pudo crear la regla de firewall. Créela a mano: puerto TCP ' + PosPort + ' desde ' + PosIp + '.', mbError, MB_OK, IDOK);
 
   if not ServiceExisted then
     if not Exec(App + '\POSIntegrador.exe', 'install', App, SW_HIDE, ewWaitUntilTerminated, ResultCode) or (ResultCode <> 0) then
-      MsgBox('No se pudo registrar el servicio ' + ServiceName + '. Revise App\logs y ejecute POSIntegrador.exe install como administrador.', mbError, MB_OK);
+      SuppressibleMsgBox('No se pudo registrar el servicio ' + ServiceName + '. Revise App\logs y ejecute POSIntegrador.exe install como administrador.', mbError, MB_OK, IDOK);
 
   if not Exec(ExpandConstant('{sys}\sc.exe'), 'start ' + ServiceName, '', SW_HIDE, ewWaitUntilTerminated, ResultCode) or (ResultCode <> 0) then
-    MsgBox('No se pudo iniciar el servicio ' + ServiceName + '. Revise App\logs.', mbError, MB_OK);
+    SuppressibleMsgBox('No se pudo iniciar el servicio ' + ServiceName + '. Revise App\logs.', mbError, MB_OK, IDOK);
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);

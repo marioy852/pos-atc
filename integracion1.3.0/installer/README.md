@@ -25,10 +25,10 @@ Ejecutar el `.exe` como administrador. Páginas: instrucciones, datos del termin
 Instalación sin ventanas, para varias cajas:
 
 ```
-pos-integrador-setup-1.3.0.exe /VERYSILENT /TERMINALNAME=POS01 /TERMINALIP=<IP-del-terminal> /POSPORT=15455 /APIPORT=3000
+pos-integrador-setup-1.3.0.exe /VERYSILENT /SUPPRESSMSGBOXES /LOG="C:\pos-integrador-install.log" /TERMINALNAME=POS01 /TERMINALIP=<IP-del-terminal> /POSPORT=15455 /APIPORT=3000
 ```
 
-`/TERMINALIP` es obligatorio. Si un dato no es válido, la instalación se detiene con el motivo.
+`/SUPPRESSMSGBOXES` evita que un aviso de error (firewall o servicio) deje la instalación esperando un clic; esos avisos quedan en el archivo de `/LOG`. `/TERMINALIP` es obligatorio. Si un dato no es válido, la instalación se detiene con el motivo.
 
 Qué valida: nombre sin forma de IP, IP válida, puerto del POS entre 1024 y 32767, puerto de la API entre 1024 y 65535 y distinto, puerto no reservado por Windows (`netsh int ipv4 show excludedportrange`) y no en uso (se omite si ya existe el servicio, por una actualización).
 
