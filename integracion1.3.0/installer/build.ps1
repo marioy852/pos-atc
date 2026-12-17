@@ -33,8 +33,8 @@ try {
 # node.exe, verificado contra el SHASUMS256.txt oficial de Node.
 $nodeBase = "https://nodejs.org/dist/v$NodeVersion"
 $nodeExe = Join-Path $cache "node-$NodeVersion.exe"
-if (-not (Test-Path $nodeExe)) { Invoke-WebRequest "$nodeBase/win-x64/node.exe" -OutFile $nodeExe }
-$sums = (Invoke-WebRequest "$nodeBase/SHASUMS256.txt").Content -split "`n"
+if (-not (Test-Path $nodeExe)) { Invoke-WebRequest -UseBasicParsing "$nodeBase/win-x64/node.exe" -OutFile $nodeExe }
+$sums = (Invoke-WebRequest -UseBasicParsing "$nodeBase/SHASUMS256.txt").Content -split "`n"
 $expected = ($sums | Where-Object { $_ -match "win-x64/node\.exe\s*$" } | Select-Object -First 1) -split "\s+" | Select-Object -First 1
 $actual = (Get-FileHash $nodeExe -Algorithm SHA256).Hash.ToLower()
 if (-not $expected -or $actual -ne $expected) { throw "El hash de node.exe no coincide (esperado $expected, obtenido $actual)" }
@@ -42,7 +42,7 @@ Copy-Item $nodeExe (Join-Path $staging "node\node.exe")
 
 # WinSW: convierte node.exe en un servicio de Windows.
 $winsw = Join-Path $cache "WinSW-x64-$WinSWVersion.exe"
-if (-not (Test-Path $winsw)) { Invoke-WebRequest "https://github.com/winsw/winsw/releases/download/v$WinSWVersion/WinSW-x64.exe" -OutFile $winsw }
+if (-not (Test-Path $winsw)) { Invoke-WebRequest -UseBasicParsing "https://github.com/winsw/winsw/releases/download/v$WinSWVersion/WinSW-x64.exe" -OutFile $winsw }
 Write-Host "SHA256 de WinSW: $((Get-FileHash $winsw -Algorithm SHA256).Hash)"
 Copy-Item $winsw (Join-Path $staging "winsw\WinSW-x64.exe")
 
